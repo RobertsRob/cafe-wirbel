@@ -13,6 +13,7 @@ if (calm) root.classList.add('calm');
 if (!gl) root.classList.add('flat');
 
 // opening hours, always in Hamburg time
+let said;
 function now() {
   const at = d => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', day: 'numeric', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value]));
   const hours = p => { const k = +p.day + '.' + +p.month; if (['25.12', '26.12', '1.1'].includes(k)) return null; if (['24.12', '31.12'].includes(k)) return [8, 14]; return [/Sat|Sun/.test(p.weekday) ? 9 : 8, 18]; };
@@ -20,7 +21,7 @@ function now() {
   if (h && t >= h[0] && t < h[1]) s = `Heute geöffnet bis ${h[1]} Uhr`;
   else if (h && t < h[0]) s = `Öffnet heute um ${h[0]} Uhr`;
   else for (let i = 1; i < 5; i++) { const q = at(new Date(+t0 + i * 864e5)), n = hours(q); if (n) { s = `Geschlossen, öffnet ${i === 1 ? 'morgen' : 'am ' + { Mon: 'Montag', Tue: 'Dienstag', Wed: 'Mittwoch', Thu: 'Donnerstag', Fri: 'Freitag', Sat: 'Samstag', Sun: 'Sonntag' }[q.weekday]} um ${n[0]} Uhr`; break; } }
-  $('[data-now]').textContent = s;
+  if (s !== said) $('[data-now]').textContent = said = s;
 }
 now(); setInterval(now, 6e4);
 
@@ -31,6 +32,7 @@ const through = e => { const b = e.getBoundingClientRect(), r = b.height - inner
 const CURVE = [[0, 0, 24], [.36, 270, 150], [.62, 520, 196], [1, 620, 208]];
 function reading(t) { let i = 1; while (i < 3 && t > CURVE[i][0]) i++; const a = CURVE[i - 1], b = CURVE[i], k = clamp((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
 
+const put = (e, s) => { if (e.said !== s) e.textContent = e.said = s; }; // write only what changed
 const scenes = [];
 function scene(el, make, tick) { const s = { el, make, tick, on: false, it: null }; scenes.push(s); if (gl) new IntersectionObserver(([e]) => { s.near = e.isIntersecting; }, { rootMargin: '70% 0px' }).observe(el); if (gl) new IntersectionObserver(([e]) => { s.on = e.isIntersecting; }).observe(el); return s; }
 
@@ -60,7 +62,7 @@ function frame(n) {
   }
   if (beans.ready && !calm) {
     const t = beans.it.roast, [m, d] = reading(t), sec = Math.round(m), k = t < .17 ? 0 : t < .52 ? 1 : t < .84 ? 2 : 3;
-    items.forEach((li, i) => li.classList.toggle('on', i === k)); min.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); deg.textContent = Math.round(d);
+    items.forEach((li, i) => li.classList.toggle('on', i === k)); put(min, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')); put(deg, String(Math.round(d)));
   }
   // on a slow machine draw fewer pixels rather than fewer frames
   if (!cut && document.visibilityState === 'visible' && scenes.every(s => !s.it || s.ready) && scenes.some(s => s.ready && s.on)) { slow = slow * .97 + ms * .03; if (slow > 30 && n - made > 2500) { cut = true; for (const s of scenes) if (s.it) { s.it.low = true; s.it.resize(); } } }
