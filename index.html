@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de" class="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wirbel, Kaffeerösterei und Café in Hamburg</title>
+<meta name="description" content="Kaffeerösterei mit Café in Hamburg-Hammerbrook. Geröstet wird dienstags und donnerstags, direkt hinter der Theke.">
+<meta property="og:title" content="Wirbel, Kaffeerösterei und Café in Hamburg">
+<meta property="og:description" content="Geröstet wird dienstags und donnerstags, direkt hinter der Theke.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://robertsrob.github.io/cafe-wirbel/img/teilen.jpg">
+<meta name="theme-color" content="#3a1c0e">
+<link rel="icon" href="img/icon.png">
+<script>document.documentElement.className=""</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#karte">Direkt zur Karte</a>
+
+<section class="hero" id="oben">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="poster" src="img/tasse.webp" width="1800" height="1125" alt="">
+    <header>
+      <nav aria-label="Hauptmenü">
+        <a href="#roesten">Rösten</a>
+        <a href="#karte">Karte</a>
+        <a href="#bohnen">Bohnen</a>
+        <a href="#besuch">Besuch</a>
+      </nav>
+      <p class="now" data-now>Täglich geöffnet</p>
+    </header>
+    <p class="hint">Umrühren erlaubt</p>
+    <div class="intro">
+      <h1>Wirbel ist eine Kaffeerösterei mit Café in Hammerbrook.</h1>
+      <p>Geröstet wird dienstags und donnerstags, direkt hinter der Theke.</p>
+      <p>Kesselgang 9, 20097 Hamburg<br><a href="#besuch">Öffnungszeiten und Anfahrt</a></p>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="room">
+  <figure class="grow"><img src="img/raum-1400.webp" srcset="img/raum-1400.webp 1400w, img/raum-2400.webp 2400w" sizes="100vw" width="2400" height="1500" alt="Die Rösterei: hohe Fabrikfenster, eine blaue Wand und ein schwarzer Trommelröster, an dem jemand im Overall arbeitet"></figure>
+  <div class="two">
+    <h2>Die Maschine steht mitten im Raum.</h2>
+    <div>
+      <p>Der Trommelröster fasst 15 Kilo. An Rösttagen sitzen Sie drei Meter davon entfernt, und es ist nicht leise.</p>
+      <p>Dafür gibt es die erste Tasse aus jeder Röstung umsonst. Wer zuerst fragt, bekommt sie.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roast" id="roesten" aria-labelledby="r-h">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <img class="poster" src="img/bohnen.webp" width="1800" height="1125" alt="">
+    <div class="say">
+      <h2 id="r-h" class="vh">So rösten wir</h2>
+      <ol>
+        <li class="on">Roh ist die Bohne grün, hart wie ein Kiesel und riecht nach Heu.</li>
+        <li>Nach viereinhalb Minuten ist sie gelb und riecht nach Toast.</li>
+        <li>Bei 196 Grad knackt sie. Das klingt wie Popcorn.</li>
+        <li>Danach zählen Sekunden. Jetzt muss sie raus.</li>
+      </ol>
+      <p class="read" aria-hidden="true"><span data-min>0:00</span> Minuten<br><span data-deg>24</span> Grad</p>
+    </div>
+  </div>
+</section>
+
+<section class="after">
+  <figure class="a"><img loading="lazy" src="img/sieb-800.webp" srcset="img/sieb-800.webp 800w, img/sieb-1500.webp 1500w" sizes="(max-width:800px) 100vw, 42vw" width="1500" height="2000" alt="Frisch geröstete Bohnen fallen aus dem Kühlsieb in eine Edelstahlwanne"><figcaption>Vier Minuten im Kühlsieb, dann in die Wanne.</figcaption></figure>
+  <figure class="b"><img loading="lazy" src="img/schaufel-900.webp" srcset="img/schaufel-900.webp 900w, img/schaufel-1700.webp 1700w" sizes="(max-width:800px) 100vw, 50vw" width="1700" height="1133" alt="Zwei Hände halten eine Metallschaufel mit grünem Rohkaffee"><figcaption>Rohkaffee aus Huila. In der Trommel verliert er ein Siebtel seines Gewichts.</figcaption></figure>
+</section>
+
+<section class="menu" id="karte" aria-labelledby="k-h">
+  <div class="glass"><canvas aria-hidden="true"></canvas></div>
+  <div class="list">
+    <h2 id="k-h">Karte</h2>
+    <p>Wählen Sie ein Getränk, und Sie sehen, was drin ist. Das Glas bleibt immer gleich groß, damit man vergleichen kann.</p>
+    <div class="drinks" role="radiogroup" aria-labelledby="k-h">
+      <button type="button" role="radio" aria-checked="false" data-d="espresso" data-n="30 ml Espresso, sonst nichts."><span>Espresso</span> <span>2,60 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="macchiato" data-n="30 ml Espresso und ein Löffel Milchschaum."><span>Espresso Macchiato</span> <span>2,90 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="cortado" data-n="30 ml Espresso, 50 ml Milch, kaum Schaum."><span>Cortado</span> <span>3,40 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="flatwhite" data-n="Doppelter Espresso, 90 ml Milch, eine dünne Schicht feiner Schaum."><span>Flat White</span> <span>4,20 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="cappuccino" data-n="30 ml Espresso, 80 ml Milch, viel Schaum."><span>Cappuccino</span> <span>3,90 €</span></button>
+      <button type="button" role="radio" aria-checked="true" data-d="latte" data-n="Unten 130 ml Milch, in der Mitte Espresso, oben Schaum."><span>Latte Macchiato</span> <span>4,40 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="filter" data-n="220 ml, von Hand aufgegossen. Dauert vier Minuten."><span>Filterkaffee</span> <span>3,60 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="tonic" data-n="120 ml kaltes Tonic, darauf ein doppelter Espresso."><span>Espresso Tonic</span> <span>5,20 €</span></button>
+      <button type="button" role="radio" aria-checked="false" data-d="kakao" data-n="200 ml Milch mit dunkler Schokolade, obendrauf Sahne."><span>Kakao mit Sahne</span> <span>4,60 €</span></button>
+    </div>
+    <p class="note" aria-live="polite">Unten 130 ml Milch, in der Mitte Espresso, oben Schaum.</p>
+    <p class="small">Hafermilch kostet nichts extra.</p>
+  </div>
+</section>
+
+<section class="food">
+  <figure><img loading="lazy" src="img/zimt-900.webp" srcset="img/zimt-900.webp 900w, img/zimt-1600.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="1600" alt="Eine Zimtschnecke mit weißem Zuckerguss auf einem gesprenkelten Teller, von oben gesehen"></figure>
+  <div>
+    <h2>Dazu</h2>
+    <dl>
+      <div><dt>Zimtschnecke</dt><dd>3,80 €</dd></div>
+      <div><dt>Franzbrötchen</dt><dd>2,90 €</dd></div>
+      <div><dt>Käsekuchen ohne Boden</dt><dd>4,50 €</dd></div>
+      <div><dt>Banana Bread, getoastet, mit Salzbutter</dt><dd>4,20 €</dd></div>
+      <div><dt>Sauerteigbrot mit Butter und Radieschen</dt><dd>5,50 €</dd></div>
+      <div><dt>Grilled Cheese mit Senfgurke</dt><dd>7,80 €</dd></div>
+    </dl>
+    <p class="small">Die Schnecken kommen um acht und um elf aus dem Ofen. Bei Allergien fragen Sie bitte an der Theke, dort liegt eine Liste.</p>
+  </div>
+</section>
+
+<section class="beans" id="bohnen" aria-labelledby="b-h">
+  <div>
+    <h2 id="b-h">Bohnen für zu Hause</h2>
+    <ul>
+      <li><h3>Südkanal</h3><p>Espresso aus Brasilien und Indien. Haselnuss, dunkle Schokolade, wenig Säure.</p><p>250 g, 9,80 €</p></li>
+      <li><h3>Huila</h3><p>Filterkaffee aus Kolumbien. Rote Johannisbeere und Rohrzucker.</p><p>250 g, 12,50 €</p></li>
+      <li><h3>Guji</h3><p>Filterkaffee aus Äthiopien. Pfirsich, danach schwarzer Tee.</p><p>250 g, 13,50 €</p></li>
+    </ul>
+    <p class="small">Das Röstdatum steht auf jeder Tüte. Wir mahlen gern für Sie, aber ganze Bohnen schmecken länger.</p>
+  </div>
+  <figure><img loading="lazy" src="img/tueten-800.webp" srcset="img/tueten-800.webp 800w, img/tueten-1500.webp 1500w" sizes="(max-width:800px) 100vw, 46vw" width="1500" height="1875" alt="Eine Hand stellt gefüllte Kaffeetüten in einer Reihe auf eine Holztheke"></figure>
+</section>
+
+<section class="visit" id="besuch" aria-labelledby="v-h">
+  <figure><img loading="lazy" src="img/roester-1400.webp" srcset="img/roester-1400.webp 1400w, img/roester-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Der Röster prüft an der gehämmerten Metalltrommel eine Probe, vor ihm liegt ein gelber Gehörschutz"></figure>
+  <h2 id="v-h">Kommen Sie an einem Rösttag.</h2>
+  <div class="three">
+    <div>
+      <h3>Adresse</h3>
+      <p>Kesselgang 9<br>20097 Hamburg</p>
+      <p>Von der S-Bahn Hammerbrook sind es fünf Minuten zu Fuß, immer am Kanal entlang. Der Eingang liegt im Hof.</p>
+      <p><a href="tel:+494066969412">040 66969 412</a><br><a href="mailto:hallo@wirbel.example">hallo@wirbel.example</a></p>
+    </div>
+    <div>
+      <h3>Öffnungszeiten</h3>
+      <table>
+        <tr><th scope="row">Montag bis Freitag</th><td>8 bis 18 Uhr</td></tr>
+        <tr><th scope="row">Samstag, Sonntag</th><td>9 bis 18 Uhr</td></tr>
+        <tr><th scope="row">Heiligabend, Silvester</th><td>8 bis 14 Uhr</td></tr>
+        <tr><th scope="row">25., 26. Dezember, Neujahr</th><td>Geschlossen</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Rösttage</h3>
+      <p>Dienstag und Donnerstag ab 10 Uhr. Eine Röstung dauert gut zehn Minuten, die letzte beginnt um 15 Uhr.</p>
+      <p>Der Raum ist stufenlos. Hunde dürfen mit, an Rösttagen ist es ihnen aber meistens zu laut.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Wirbel ist ein erfundenes Café, entstanden als Designbeispiel. Hier kann man nichts bestellen oder kaufen.</p>
+  <p>Fotos von cottonbro studio und Hert Niks, auf Pexels.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "cafe-wirbel",
+  "private": true,
+  "description": "Landing page for an invented coffee roastery, with real-time 3D",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --legal-comments=eof --outfile=app.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
+  }
+}
